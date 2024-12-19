@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://cddjm2mpk707m"]
+
+[ext_resource type="Texture2D" uid="uid://bek81ed1r1cpj" path="res://assets/UI/inventory/GUI/InventoryRect.png" id="1_4s3qg"]
+[ext_resource type="PackedScene" uid="uid://qytys3vn8rru" path="res://assets/UI/inventory/GUI/hotbar_slot.tscn" id="2_76wcx"]
+[ext_resource type="Script" path="res://assets/UI/inventory/GUI/hotbar.gd" id="2_yflfi"]
+[ext_resource type="Texture2D" uid="uid://sq8ou4trlw4w" path="res://assets/UI/inventory/GUI/hotbar_selector.png" id="4_rbw7w"]
+
+[node name="hotbar" type="NinePatchRect"]
+offset_right = 475.0
+offset_bottom = 95.0
+texture = ExtResource("1_4s3qg")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+script = ExtResource("2_yflfi")
+
+[node name="container" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 76.0
+theme_override_constants/separation = 64
+
+[node name="slot" parent="container" instance=ExtResource("2_76wcx")]
+layout_mode = 2
+
+[node name="slot2" parent="container" instance=ExtResource("2_76wcx")]
+layout_mode = 2
+
+[node name="slot3" parent="container" instance=ExtResource("2_76wcx")]
+layout_mode = 2
+
+[node name="slot4" parent="container" instance=ExtResource("2_76wcx")]
+layout_mode = 2
+
+[node name="slot5" parent="container" instance=ExtResource("2_76wcx")]
+layout_mode = 2
+
+[node name="selecta" type="Sprite2D" parent="."]
+position = Vector2(16, 16)
+scale = Vector2(3, 3)
+texture = ExtResource("4_rbw7w")
+centered = false

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqbkfomacm7we"]
+
+[ext_resource type="PackedScene" uid="uid://dg3551yweyf8p" path="res://assets/UI/bar/bar.tscn" id="1_56bc4"]
+[ext_resource type="Script" path="res://assets/UI/bar/health.gd" id="2_2g3de"]
+
+[node name="health" instance=ExtResource("1_56bc4")]
+modulate = Color(0.129405, 0.884624, 0.290221, 1)
+value = 100.0
+script = ExtResource("2_2g3de")

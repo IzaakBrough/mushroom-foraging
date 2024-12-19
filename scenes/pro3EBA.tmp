@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://7c1d5y0jubh2"]
+
+[ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_jlxcd"]
+[ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://data/pond.tres" id="2_tqd53"]
+[ext_resource type="PackedScene" uid="uid://nt74txyyhp2d" path="res://scenes/player.tscn" id="3_uxxx3"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rqq1n"]
+seed = 7
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_spw2v"]
+noise = SubResource("FastNoiseLite_rqq1n")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ura0g"]
+frequency = 0.1
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2jooh"]
+noise = SubResource("FastNoiseLite_ura0g")
+
+[node name="proc_gen" type="Node2D"]
+script = ExtResource("1_jlxcd")
+noise_height_text = SubResource("NoiseTexture2D_spw2v")
+noise_tree_text = SubResource("NoiseTexture2D_2jooh")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("2_tqd53")
+format = 2
+layer_0/name = "water"
+layer_0/z_index = -1
+layer_1/name = "ground1"
+layer_1/z_index = -1
+layer_2/name = "ground2"
+layer_2/z_index = -1
+layer_3/name = "cliff"
+layer_4/name = "environment"
+
+[node name="Player" parent="." instance=ExtResource("3_uxxx3")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]

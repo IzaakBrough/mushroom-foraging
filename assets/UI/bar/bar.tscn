@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg3551yweyf8p"]
+
+[ext_resource type="Theme" uid="uid://ccfwpemme1o4b" path="res://theme/def_theme.tres" id="1_mkyya"]
+
+[node name="bar" type="ProgressBar"]
+offset_right = 256.0
+offset_bottom = 27.0
+theme = ExtResource("1_mkyya")
+value = 50.0
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0.470588)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2

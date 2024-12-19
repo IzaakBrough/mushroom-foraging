@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealthItem" load_steps=3 format=3 uid="uid://d1xiepk2xr7fm"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/healthItem.gd" id="1_cejhg"]
+[ext_resource type="Texture2D" uid="uid://cmv48wpa8gurj" path="res://assets/UI/inventory/items/puffball.png" id="2_33hju"]
+
+[resource]
+script = ExtResource("1_cejhg")
+healAmount = 15
+name = "shroom_puffball"
+texture = ExtResource("2_33hju")
+maxStack = 64

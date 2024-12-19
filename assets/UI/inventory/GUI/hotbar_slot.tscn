@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://qytys3vn8rru"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/GUI/hotbar_slot.gd" id="1_27na4"]
+[ext_resource type="Texture2D" uid="uid://db5no21j8nrwq" path="res://assets/UI/inventory/GUI/inventorySlot.png" id="2_wabs2"]
+[ext_resource type="PackedScene" uid="uid://bfumtbvxtx6xd" path="res://assets/UI/inventory/GUI/item_stack.tscn" id="3_w63fp"]
+
+[node name="hotbar_slot" type="Button"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(32, 32)
+offset_right = 60.0
+offset_bottom = 60.0
+script = ExtResource("1_27na4")
+
+[node name="background" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_wabs2")
+centered = false
+vframes = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="ItemStack" parent="CenterContainer" instance=ExtResource("3_w63fp")]
+layout_mode = 2

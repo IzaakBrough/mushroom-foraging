@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrippyItem" load_steps=3 format=3 uid="uid://bgmayuo5gaegk"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/trippyItem.gd" id="1_ylfqj"]
+[ext_resource type="Texture2D" uid="uid://6qxnel6idwyu" path="res://assets/UI/inventory/items/shroomPan.png" id="2_4ar3b"]
+
+[resource]
+script = ExtResource("1_ylfqj")
+tripLen = 15
+name = "shroom_gem"
+texture = ExtResource("2_4ar3b")
+maxStack = 64

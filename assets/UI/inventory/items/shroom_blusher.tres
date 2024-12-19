@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealthItem" load_steps=3 format=3 uid="uid://bu4h60vdfkfum"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/healthItem.gd" id="1_plehu"]
+[ext_resource type="Texture2D" uid="uid://cpp52uuijnkyj" path="res://assets/UI/inventory/items/blusher.png" id="2_85ept"]
+
+[resource]
+script = ExtResource("1_plehu")
+healAmount = 5
+name = "shroom_blusher"
+texture = ExtResource("2_85ept")
+maxStack = 64

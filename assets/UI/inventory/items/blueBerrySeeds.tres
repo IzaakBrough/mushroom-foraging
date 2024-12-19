@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://xpkwl3xups35"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/inventoryItem.gd" id="1_alcob"]
+[ext_resource type="Texture2D" uid="uid://bwvb2kl1yaiix" path="res://assets/UI/counter/seeds.png" id="2_o6y8k"]
+
+[resource]
+script = ExtResource("1_alcob")
+name = "blueBerrySeeds"
+texture = ExtResource("2_o6y8k")
+maxStack = 96

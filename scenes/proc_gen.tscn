@@ -1,0 +1,197 @@
+[gd_scene load_steps=33 format=3 uid="uid://7c1d5y0jubh2"]
+
+[ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_wqx7x"]
+[ext_resource type="Script" path="res://scripts/time/timeSystem.gd" id="2_vi6hd"]
+[ext_resource type="Script" path="res://scripts/time/dateTime.gd" id="3_wr008"]
+[ext_resource type="PackedScene" uid="uid://nt74txyyhp2d" path="res://assets/characters/player.tscn" id="4_hl6xi"]
+[ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="4_jtkt7"]
+[ext_resource type="PackedScene" uid="uid://y0tjvlq2gnef" path="res://scenes/camera.tscn" id="5_l8o5p"]
+[ext_resource type="Script" path="res://scripts/farming.gd" id="5_sxqbh"]
+[ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="5_yf4if"]
+[ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_icflf"]
+[ext_resource type="PackedScene" uid="uid://xwsp4ce03oi4" path="res://assets/characters/alien.tscn" id="6_muxdc"]
+[ext_resource type="Shader" path="res://scenes/distortion.gdshader" id="6_n771e"]
+[ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_io8mh"]
+[ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="7_skqr4"]
+[ext_resource type="PackedScene" uid="uid://c3omfje5t42xd" path="res://assets/characters/cow.tscn" id="7_vtnh0"]
+[ext_resource type="Script" path="res://scripts/UI/distortion.gd" id="8_3bcj6"]
+[ext_resource type="PackedScene" uid="uid://cddjm2mpk707m" path="res://assets/UI/inventory/GUI/hotbar.tscn" id="8_h184e"]
+[ext_resource type="PackedScene" uid="uid://3eksflwdl71o" path="res://assets/UI/timeGUI.tscn" id="14_bilw5"]
+[ext_resource type="Script" path="res://scripts/time/DayNight.gd" id="18_otl2n"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vgt55"]
+frequency = 0.006
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tg5a2"]
+noise = SubResource("FastNoiseLite_vgt55")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j8x52"]
+frequency = 0.3
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7bp7"]
+noise = SubResource("FastNoiseLite_j8x52")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fekjj"]
+seed = 5
+frequency = 0.7
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g5em1"]
+noise = SubResource("FastNoiseLite_fekjj")
+
+[sub_resource type="Resource" id="Resource_tcarp"]
+script = ExtResource("3_wr008")
+seconds = 0
+minutes = 0
+hours = 6
+days = 0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iivog"]
+frequency = 0.002
+fractal_gain = 0.3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xjpgi"]
+width = 1920
+height = 1080
+seamless = true
+seamless_blend_skirt = 1.0
+bump_strength = 0.0
+noise = SubResource("FastNoiseLite_iivog")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4su0"]
+shader = ExtResource("6_n771e")
+shader_parameter/distortionTexture = SubResource("NoiseTexture2D_xjpgi")
+
+[sub_resource type="Resource" id="Resource_unjl7"]
+script = ExtResource("3_wr008")
+seconds = 0
+minutes = 0
+hours = 5
+days = 0
+
+[sub_resource type="Resource" id="Resource_0f67t"]
+script = ExtResource("3_wr008")
+seconds = 0
+minutes = 0
+hours = 6
+days = 0
+
+[sub_resource type="Resource" id="Resource_iibbv"]
+script = ExtResource("3_wr008")
+seconds = 0
+minutes = 0
+hours = 20
+days = 0
+
+[sub_resource type="Resource" id="Resource_xctn8"]
+script = ExtResource("3_wr008")
+seconds = 0
+minutes = 0
+hours = 21
+days = 0
+
+[node name="proc_gen" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_wqx7x")
+noise_height_text = SubResource("NoiseTexture2D_tg5a2")
+noise_tree_text = SubResource("NoiseTexture2D_b7bp7")
+noise_shroom_text = SubResource("NoiseTexture2D_g5em1")
+
+[node name="TimeSystem" type="Node" parent="."]
+script = ExtResource("2_vi6hd")
+date_time = SubResource("Resource_tcarp")
+ticks_pr_sec = 8.0
+
+[node name="Timer" type="Timer" parent="TimeSystem"]
+wait_time = 0.001
+
+[node name="TileMap" type="TileMap" parent="." node_paths=PackedStringArray("timeSystem")]
+y_sort_enabled = true
+tile_set = ExtResource("4_jtkt7")
+format = 2
+layer_0/name = "water"
+layer_0/z_index = -1
+layer_1/name = "ground1"
+layer_1/z_index = -1
+layer_2/name = "ground2"
+layer_2/z_index = -1
+layer_3/name = "cliff"
+layer_3/z_index = 1
+layer_4/name = "environment"
+layer_4/y_sort_enabled = true
+layer_4/z_index = 1
+layer_5/name = "other"
+script = ExtResource("5_sxqbh")
+timeSystem = NodePath("../TimeSystem")
+
+[node name="Player" parent="." node_paths=PackedStringArray("hotbar") instance=ExtResource("4_hl6xi")]
+hotbar = NodePath("../CanvasLayer/hotbar")
+
+[node name="Camera2D" parent="Player" instance=ExtResource("5_l8o5p")]
+
+[node name="distortion" type="Sprite2D" parent="Player/Camera2D"]
+visible = false
+z_index = 2
+material = SubResource("ShaderMaterial_l4su0")
+position = Vector2(-0.999989, -1.49999)
+scale = Vector2(0.143, 0.147)
+texture = ExtResource("7_skqr4")
+script = ExtResource("8_3bcj6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("6_icflf")
+
+[node name="UserInterface" parent="CanvasLayer" instance=ExtResource("5_yf4if")]
+
+[node name="InventoryGUI" parent="CanvasLayer" instance=ExtResource("7_io8mh")]
+
+[node name="hotbar" parent="CanvasLayer" instance=ExtResource("8_h184e")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -237.5
+offset_top = -120.0
+offset_right = 237.5
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TimeGUI" parent="CanvasLayer" instance=ExtResource("14_bilw5")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -256.0
+offset_top = 8.0
+offset_right = -256.0
+offset_bottom = 8.0
+grow_horizontal = 0
+
+[node name="alien" parent="." instance=ExtResource("6_muxdc")]
+position = Vector2(-378, 436)
+
+[node name="cow" parent="." instance=ExtResource("7_vtnh0")]
+position = Vector2(506, -73)
+
+[node name="DayNight" type="DirectionalLight2D" parent="." node_paths=PackedStringArray("timeSystem")]
+blend_mode = 2
+script = ExtResource("18_otl2n")
+dawnColour = Color(0.98844, 0.77808, 0.680505, 1)
+dayColour = Color(1, 1, 1, 1)
+duskColour = Color(0.259051, 0.124252, 0.453849, 1)
+nightColour = Color(0.168188, 0.180701, 0.427391, 1)
+dawnStart = SubResource("Resource_unjl7")
+dayStart = SubResource("Resource_0f67t")
+duskStart = SubResource("Resource_iibbv")
+nightStart = SubResource("Resource_xctn8")
+timeSystem = NodePath("../TimeSystem")
+
+[connection signal="updated" from="TimeSystem" to="CanvasLayer/TimeGUI" method="_on_time_system_updated"]
+[connection signal="updated" from="TimeSystem" to="DayNight" method="update"]
+[connection signal="timeout" from="TimeSystem/Timer" to="TimeSystem" method="_on_timer_timeout"]
+[connection signal="trippy" from="Player" to="TimeSystem" method="_on_player_trippy"]
+[connection signal="closed" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_closed"]
+[connection signal="opened" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_opened"]

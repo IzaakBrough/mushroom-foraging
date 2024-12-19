@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FarmItem" load_steps=4 format=3 uid="uid://b46vwa17morfg"]
+
+[ext_resource type="PackedScene" uid="uid://d0gtlxjab0rvy" path="res://scenes/farming.tscn" id="1_ddgmr"]
+[ext_resource type="Script" path="res://assets/UI/inventory/items/toolItem.gd" id="1_ejyl8"]
+[ext_resource type="Texture2D" uid="uid://b7r18ex5nwibr" path="res://assets/UI/hoe.png" id="2_cd0uw"]
+
+[resource]
+script = ExtResource("1_ejyl8")
+map = ExtResource("1_ddgmr")
+name = "hoe"
+texture = ExtResource("2_cd0uw")
+maxStack = 1

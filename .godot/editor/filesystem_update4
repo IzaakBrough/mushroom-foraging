@@ -1,0 +1,11 @@
+res://scenes/proc_gen.tscn
+res://assets/UI/inventory/items/birch.tres
+res://assets/UI/inventory/playerInventory.tres
+res://assets/characters/player.tres
+res://theme/def_theme.tres
+res://assets/data/pond.tres
+res://assets/UI/settings.gdshader
+res://scenes/distortion.gdshader
+res://assets/UI/inventory/GUI/slot_gui.gd
+res://assets/characters/player.gdshader
+res://scenes/pond.tscn

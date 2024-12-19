@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3 uid="uid://ijbplqwdqme"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/GUI/inventory_gui.gd" id="1_8s272"]
+[ext_resource type="Texture2D" uid="uid://bek81ed1r1cpj" path="res://assets/UI/inventory/GUI/InventoryRect.png" id="1_h4ecx"]
+[ext_resource type="PackedScene" uid="uid://k7ge0v0kamma" path="res://assets/UI/inventory/GUI/slot_gui.tscn" id="2_cvscb"]
+
+[node name="InventoryGUI" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -144.0
+offset_right = 206.0
+offset_bottom = 211.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8s272")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+offset_right = 434.0
+offset_bottom = 355.0
+texture = ExtResource("1_h4ecx")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Hotbar" type="HBoxContainer" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_top = 20.0
+offset_right = 194.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/separation = 50
+
+[node name="slot1" parent="NinePatchRect/Hotbar" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot2" parent="NinePatchRect/Hotbar" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot3" parent="NinePatchRect/Hotbar" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot4" parent="NinePatchRect/Hotbar" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot5" parent="NinePatchRect/Hotbar" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="Inventory" type="GridContainer" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -194.0
+offset_top = -67.5
+offset_right = 194.0
+offset_bottom = 156.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 50
+columns = 5
+
+[node name="slot6" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot7" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot8" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot9" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot10" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot11" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot12" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot13" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot14" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot15" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot16" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot17" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot18" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot19" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2
+
+[node name="slot20" parent="NinePatchRect/Inventory" instance=ExtResource("2_cvscb")]
+layout_mode = 2

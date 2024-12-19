@@ -1,0 +1,121 @@
+[gd_scene load_steps=12 format=3 uid="uid://xwsp4ce03oi4"]
+
+[ext_resource type="PackedScene" uid="uid://cqbkfomacm7we" path="res://assets/UI/bar/health.tscn" id="1_7fvnc"]
+[ext_resource type="Texture2D" uid="uid://hbllcp4rm8ik" path="res://assets/characters/alien.png" id="1_emeky"]
+[ext_resource type="Script" path="res://scripts/alien.gd" id="1_il1hu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_21bch"]
+radius = 5.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_v0jny"]
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ekuu8"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1cpm3"]
+_data = {
+"RESET": SubResource("Animation_v0jny"),
+"idle": SubResource("Animation_ekuu8")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ffj65"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v30m6"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_krb1c"]
+states/Start/position = Vector2(320, 122)
+states/idle/node = SubResource("AnimationNodeAnimation_ffj65")
+states/idle/position = Vector2(452, 183)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_v30m6")]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ofbf"]
+radius = 18.0
+
+[node name="alien" type="CharacterBody2D"]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_il1hu")
+speed = 4.0
+stopDist = 3.0
+
+[node name="health" parent="." instance=ExtResource("1_7fvnc")]
+offset_left = -17.0
+offset_top = 12.0
+offset_right = 239.0
+offset_bottom = 58.0
+scale = Vector2(0.13, 0.13)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, 0)
+texture = ExtResource("1_emeky")
+hframes = 24
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 4)
+shape = SubResource("CapsuleShape2D_21bch")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_1cpm3")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_krb1c")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="detection_area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="chase" type="CollisionShape2D" parent="detection_area"]
+position = Vector2(-1, 2)
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_0ofbf")
+
+[node name="alien_hitbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="hitbox" type="CollisionShape2D" parent="alien_hitbox"]
+position = Vector2(-1, 2)
+scale = Vector2(1.67266, -1.59605)
+shape = SubResource("CircleShape2D_0ofbf")
+
+[node name="damage_cooldown" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_chase_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_chase_exited"]
+[connection signal="body_entered" from="alien_hitbox" to="." method="_on_alien_hitbox_entered"]
+[connection signal="body_exited" from="alien_hitbox" to="." method="_on_alien_hitbox_exited"]
+[connection signal="timeout" from="damage_cooldown" to="." method="_on_damage_cooldown_timeout"]

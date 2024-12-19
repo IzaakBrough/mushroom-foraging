@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="Inventory" load_steps=23 format=3 uid="uid://b1fbwn4ctgs2d"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/inventorySlot.gd" id="2_bk0v1"]
+[ext_resource type="Resource" uid="uid://xpkwl3xups35" path="res://assets/UI/inventory/items/blueBerrySeeds.tres" id="3_0of5b"]
+[ext_resource type="Script" path="res://assets/UI/inventory/inventory.gd" id="4_0oldh"]
+[ext_resource type="Resource" uid="uid://b46vwa17morfg" path="res://assets/UI/inventory/items/hoe.tres" id="4_dcdoo"]
+[ext_resource type="Resource" uid="uid://cf1vrm8j6esr" path="res://assets/UI/inventory/items/shroom_fly.tres" id="5_1f6bn"]
+[ext_resource type="Resource" uid="uid://c3qny470pyrnl" path="res://assets/UI/inventory/items/shroom_field.tres" id="6_xh0vk"]
+[ext_resource type="Resource" uid="uid://baenjx412i4ww" path="res://assets/UI/inventory/items/torch.tres" id="7_jtrfd"]
+
+[sub_resource type="Resource" id="Resource_hux53"]
+script = ExtResource("2_bk0v1")
+item = ExtResource("3_0of5b")
+amount = 16
+
+[sub_resource type="Resource" id="Resource_3ait2"]
+script = ExtResource("2_bk0v1")
+item = ExtResource("4_dcdoo")
+amount = 1
+
+[sub_resource type="Resource" id="Resource_gr27h"]
+script = ExtResource("2_bk0v1")
+item = ExtResource("5_1f6bn")
+amount = 32
+
+[sub_resource type="Resource" id="Resource_l8i8x"]
+script = ExtResource("2_bk0v1")
+item = ExtResource("6_xh0vk")
+amount = 32
+
+[sub_resource type="Resource" id="Resource_54sv4"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_iyhg2"]
+script = ExtResource("2_bk0v1")
+item = ExtResource("7_jtrfd")
+amount = 1
+
+[sub_resource type="Resource" id="Resource_5wb08"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_tp1ar"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_fwrro"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_gcyrk"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_8tewo"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_rqct1"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_rwmq2"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_gdgti"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[sub_resource type="Resource" id="Resource_cpx2c"]
+script = ExtResource("2_bk0v1")
+amount = 0
+
+[resource]
+script = ExtResource("4_0oldh")
+slots = Array[ExtResource("2_bk0v1")]([SubResource("Resource_hux53"), SubResource("Resource_3ait2"), SubResource("Resource_gr27h"), SubResource("Resource_l8i8x"), SubResource("Resource_54sv4"), SubResource("Resource_iyhg2"), SubResource("Resource_5wb08"), SubResource("Resource_tp1ar"), SubResource("Resource_fwrro"), SubResource("Resource_gcyrk"), SubResource("Resource_8tewo"), SubResource("Resource_rqct1"), SubResource("Resource_rwmq2"), SubResource("Resource_gdgti"), SubResource("Resource_cpx2c")])

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxnq8u46cfy5c"]
+
+[ext_resource type="PackedScene" uid="uid://c0ho4w3v5dngx" path="res://assets/UI/counter/counter.tscn" id="1_lkv7e"]
+[ext_resource type="Texture2D" uid="uid://b7r18ex5nwibr" path="res://assets/UI/hoe.png" id="2_axewo"]
+
+[node name="farming" instance=ExtResource("1_lkv7e")]
+offset_right = 64.0
+
+[node name="TextureRect" parent="." index="0"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_right = 25.0
+grow_horizontal = 2
+texture = ExtResource("2_axewo")
+
+[node name="count" parent="." index="1"]
+visible = false

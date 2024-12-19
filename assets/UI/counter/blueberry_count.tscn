@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqeu858e6yw2j"]
+
+[ext_resource type="PackedScene" uid="uid://c0ho4w3v5dngx" path="res://assets/UI/counter/counter.tscn" id="1_isg6y"]
+[ext_resource type="Texture2D" uid="uid://37ksd6wskols" path="res://assets/UI/counter/blueberry.png" id="2_i8sgh"]
+
+[node name="blueberry_count" instance=ExtResource("1_isg6y")]
+
+[node name="TextureRect" parent="." index="0"]
+texture = ExtResource("2_i8sgh")

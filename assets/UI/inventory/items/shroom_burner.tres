@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealthItem" load_steps=3 format=3 uid="uid://bnnccliyx4k86"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/healthItem.gd" id="1_f6wri"]
+[ext_resource type="Texture2D" uid="uid://cfaqhnd856uhe" path="res://assets/UI/inventory/items/burner.png" id="2_xah3o"]
+
+[resource]
+script = ExtResource("1_f6wri")
+healAmount = 5
+name = "shroom_burner"
+texture = ExtResource("2_xah3o")
+maxStack = 64

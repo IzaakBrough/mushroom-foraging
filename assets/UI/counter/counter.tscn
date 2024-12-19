@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0ho4w3v5dngx"]
+
+[ext_resource type="Texture2D" uid="uid://c6bkafqlffx7" path="res://assets/UI/back.png" id="1_1afw3"]
+[ext_resource type="Texture2D" uid="uid://dfdlhmtumxg4e" path="res://assets/UI/counter/MUSHROOM.png" id="2_x6bwq"]
+[ext_resource type="Theme" uid="uid://ccfwpemme1o4b" path="res://theme/def_theme.tres" id="3_kdx8w"]
+[ext_resource type="Script" path="res://assets/UI/counter/counter.gd" id="4_4s7nk"]
+
+[node name="counter" type="NinePatchRect"]
+offset_right = 120.0
+offset_bottom = 64.0
+texture = ExtResource("1_1afw3")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -25.0
+offset_right = 53.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("2_x6bwq")
+
+[node name="count" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -30.0
+offset_right = -12.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_kdx8w")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_4s7nk")

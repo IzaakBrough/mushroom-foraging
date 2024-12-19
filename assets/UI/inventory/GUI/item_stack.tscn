@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfumtbvxtx6xd"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/GUI/item_stack.gd" id="1_6ankw"]
+[ext_resource type="FontFile" uid="uid://crfbihkqsts2m" path="res://theme/font/Danfo-Regular-VariableFont_ELSH.ttf" id="1_dctw0"]
+
+[node name="ItemStack" type="Panel"]
+script = ExtResource("1_6ankw")
+
+[node name="item" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+custom_minimum_size = Vector2(14, 32)
+layout_mode = 1
+offset_right = 39.0
+offset_bottom = 87.0
+theme_type_variation = &"HeaderMedium"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_dctw0")
+theme_override_font_sizes/font_size = 32
+text = "
+"
+horizontal_alignment = 2

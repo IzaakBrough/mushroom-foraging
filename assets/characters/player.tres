@@ -1,0 +1,114 @@
+[gd_resource type="VisualShader" load_steps=9 format=3 uid="uid://8xxclrahl16p"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_cgvw2"]
+default_input_values = [0, 0.0, 1, 1.0]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_ssj0s"]
+function = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_dsbr0"]
+default_input_values = [0, 0.0, 1, 5.0]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_fgpex"]
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_1aei3"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_hhxhh"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_iw4wl"]
+expanded_output_ports = [0]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_qdp3e"]
+input_name = "time"
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+
+
+
+void vertex() {
+// Input:8
+	vec2 n_out8p0 = VERTEX;
+	float n_out8p2 = n_out8p0.g;
+
+
+// Input:9
+	float n_out9p0 = TIME;
+
+
+// FloatOp:2
+	float n_in2p1 = 1.00000;
+	float n_out2p0 = n_out9p0 * n_in2p1;
+
+
+// FloatFunc:3
+	float n_out3p0 = sin(n_out2p0);
+
+
+// FloatOp:4
+	float n_in4p1 = 5.00000;
+	float n_out4p0 = n_out3p0 * n_in4p1;
+
+
+// VectorCompose:5
+	float n_in5p1 = 0.00000;
+	float n_in5p2 = 0.00000;
+	vec3 n_out5p0 = vec3(n_out4p0, n_in5p1, n_in5p2);
+
+
+	vec3 n_out6p0;
+// If:6
+	float n_in6p1 = 0.00000;
+	float n_in6p2 = 0.00001;
+	vec3 n_in6p3 = vec3(0.00000, 0.00000, 0.00000);
+	vec3 n_in6p4 = vec3(0.00000, 0.00000, 0.00000);
+	if(abs(n_out8p2 - n_in6p1) < n_in6p2)
+	{
+		n_out6p0 = n_in6p3;
+	}
+	else if(n_out8p2 < n_in6p1)
+	{
+		n_out6p0 = n_out5p0;
+	}
+	else
+	{
+		n_out6p0 = n_in6p4;
+	}
+
+
+// VectorOp:7
+	vec3 n_out7p0 = vec3(n_out8p0, 0.0) + n_out6p0;
+
+
+// Output:0
+	VERTEX = vec2(n_out7p0.xy);
+
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(180, 0)
+nodes/vertex/2/node = SubResource("VisualShaderNodeFloatOp_cgvw2")
+nodes/vertex/2/position = Vector2(-535.88, 238.899)
+nodes/vertex/3/node = SubResource("VisualShaderNodeFloatFunc_ssj0s")
+nodes/vertex/3/position = Vector2(-335.881, 258.899)
+nodes/vertex/4/node = SubResource("VisualShaderNodeFloatOp_dsbr0")
+nodes/vertex/4/position = Vector2(-135.881, 258.899)
+nodes/vertex/5/node = SubResource("VisualShaderNodeVectorCompose_fgpex")
+nodes/vertex/5/position = Vector2(44.1195, 258.899)
+nodes/vertex/6/node = SubResource("VisualShaderNodeIf_1aei3")
+nodes/vertex/6/position = Vector2(-235.881, -61.1006)
+nodes/vertex/7/node = SubResource("VisualShaderNodeVectorOp_hhxhh")
+nodes/vertex/7/position = Vector2(-15.8805, -61.1006)
+nodes/vertex/8/node = SubResource("VisualShaderNodeInput_iw4wl")
+nodes/vertex/8/position = Vector2(-680, -40)
+nodes/vertex/9/node = SubResource("VisualShaderNodeInput_qdp3e")
+nodes/vertex/9/position = Vector2(-800, 280)
+nodes/vertex/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 4, 0, 4, 0, 5, 0, 6, 0, 7, 1, 7, 0, 0, 0, 8, 0, 7, 0, 8, 2, 6, 0, 9, 0, 2, 0, 5, 0, 6, 5)
+nodes/fragment/0/position = Vector2(540, 160)

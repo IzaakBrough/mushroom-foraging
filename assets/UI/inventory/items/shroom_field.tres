@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealthItem" load_steps=3 format=3 uid="uid://c3qny470pyrnl"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/healthItem.gd" id="1_gtoq5"]
+[ext_resource type="Texture2D" uid="uid://b8jhw2i81eolm" path="res://assets/UI/inventory/items/field.png" id="2_xs4sc"]
+
+[resource]
+script = ExtResource("1_gtoq5")
+healAmount = 5
+name = "shroom_field"
+texture = ExtResource("2_xs4sc")
+maxStack = 64

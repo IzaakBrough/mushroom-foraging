@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ne6tkmsgg76u"]
+
+[ext_resource type="PackedScene" uid="uid://c0ho4w3v5dngx" path="res://assets/UI/counter/counter.tscn" id="1_glrtn"]
+[ext_resource type="Texture2D" uid="uid://b7r18ex5nwibr" path="res://assets/UI/hoe.png" id="2_r0pc6"]
+
+[node name="fly_count" instance=ExtResource("1_glrtn")]
+
+[node name="Hoe" type="Sprite2D" parent="." index="2"]
+position = Vector2(-276, 591)
+texture = ExtResource("2_r0pc6")

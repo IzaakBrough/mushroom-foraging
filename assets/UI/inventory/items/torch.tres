@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://baenjx412i4ww"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/inventoryItem.gd" id="1_bsint"]
+[ext_resource type="Texture2D" uid="uid://dmwrln0xi4fw3" path="res://assets/UI/inventory/items/torch.png" id="2_0eubu"]
+
+[resource]
+script = ExtResource("1_bsint")
+name = "torch"
+texture = ExtResource("2_0eubu")
+maxStack = 1

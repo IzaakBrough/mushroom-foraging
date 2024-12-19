@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3 uid="uid://7c1d5y0jubh2"]
+
+[ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_jlxcd"]
+[ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://data/pond.tres" id="2_tqd53"]
+[ext_resource type="PackedScene" uid="uid://nt74txyyhp2d" path="res://scenes/player.tscn" id="3_uxxx3"]
+[ext_resource type="Texture2D" uid="uid://dfdlhmtumxg4e" path="res://assets/MUSHROOM.png" id="4_ej47h"]
+[ext_resource type="Script" path="res://Scene/label.gd" id="4_mylb4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rqq1n"]
+seed = 8
+frequency = 0.005
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_spw2v"]
+noise = SubResource("FastNoiseLite_rqq1n")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ura0g"]
+frequency = 0.4
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2jooh"]
+noise = SubResource("FastNoiseLite_ura0g")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fv24e"]
+seed = 7
+frequency = 0.4
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_htqlk"]
+noise = SubResource("FastNoiseLite_fv24e")
+
+[node name="proc_gen" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_jlxcd")
+noise_height_text = SubResource("NoiseTexture2D_spw2v")
+noise_tree_text = SubResource("NoiseTexture2D_2jooh")
+noise_shroom_text = SubResource("NoiseTexture2D_htqlk")
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_tqd53")
+format = 2
+layer_0/name = "water"
+layer_0/z_index = -1
+layer_1/name = "ground1"
+layer_1/z_index = -1
+layer_2/name = "ground2"
+layer_2/z_index = -1
+layer_3/name = "cliff"
+layer_3/y_sort_enabled = true
+layer_4/name = "environment"
+layer_4/y_sort_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("3_uxxx3")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_bottom = 95.0
+grow_horizontal = 0
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="CanvasLayer/Control/MarginContainer/AspectRatioContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/AspectRatioContainer/HSplitContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+script = ExtResource("4_mylb4")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer/AspectRatioContainer/HSplitContainer"]
+layout_mode = 2
+texture = ExtResource("4_ej47h")
+stretch_mode = 5

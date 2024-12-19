@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealthItem" load_steps=3 format=3 uid="uid://b3kehdy6ftx1u"]
+
+[ext_resource type="Script" path="res://assets/UI/inventory/items/healthItem.gd" id="1_wepc2"]
+[ext_resource type="Texture2D" uid="uid://dawhjx01h0asm" path="res://assets/UI/inventory/items/polypore.png" id="2_6hhju"]
+
+[resource]
+script = ExtResource("1_wepc2")
+healAmount = 20
+name = "shroom_polypore"
+texture = ExtResource("2_6hhju")
+maxStack = 64

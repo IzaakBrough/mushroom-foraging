@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://den67i5xk5l7r"]
+
+[ext_resource type="Script" path="res://assets/collectables/collectable.gd" id="1_pydyg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j4mb1"]
+resource_local_to_scene = true
+
+[node name="Collectable" type="Area2D"]
+script = ExtResource("1_pydyg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_j4mb1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

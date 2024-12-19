@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgrvbrjmesgbw"]
+
+[ext_resource type="PackedScene" uid="uid://c0ho4w3v5dngx" path="res://assets/UI/counter/counter.tscn" id="1_u6dkw"]
+[ext_resource type="Texture2D" uid="uid://bwvb2kl1yaiix" path="res://assets/UI/counter/seeds.png" id="2_4v6ew"]
+
+[node name="seed_count" instance=ExtResource("1_u6dkw")]
+
+[node name="TextureRect" parent="." index="0"]
+texture = ExtResource("2_4v6ew")
+
+[node name="count" parent="." index="1"]
+text = "15"

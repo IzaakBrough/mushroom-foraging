@@ -1,0 +1,15 @@
+ColorRect
+Sprite2D
+AnimationTree
+AnimationPlayer
+Node2D
+Label
+CanvasLayer
+TileMap
+GridMap
+PointLight2D
+DirectionalLight2D
+NinePatchRect
+Control
+Timer
+TimeSystem

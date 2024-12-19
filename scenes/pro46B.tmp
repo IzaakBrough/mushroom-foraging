@@ -1,0 +1,93 @@
+[gd_scene load_steps=18 format=3 uid="uid://7c1d5y0jubh2"]
+
+[ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_wqx7x"]
+[ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="2_kex4s"]
+[ext_resource type="Script" path="res://scripts/farming.gd" id="3_gjmgn"]
+[ext_resource type="PackedScene" uid="uid://nt74txyyhp2d" path="res://assets/characters/player.tscn" id="4_hl6xi"]
+[ext_resource type="PackedScene" uid="uid://y0tjvlq2gnef" path="res://scenes/camera.tscn" id="5_l8o5p"]
+[ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="5_yf4if"]
+[ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_icflf"]
+[ext_resource type="PackedScene" uid="uid://xwsp4ce03oi4" path="res://assets/characters/alien.tscn" id="6_muxdc"]
+[ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_io8mh"]
+[ext_resource type="PackedScene" uid="uid://c3omfje5t42xd" path="res://assets/characters/cow.tscn" id="7_vtnh0"]
+[ext_resource type="PackedScene" uid="uid://cddjm2mpk707m" path="res://assets/UI/inventory/GUI/hotbar.tscn" id="8_h184e"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vgt55"]
+frequency = 0.006
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tg5a2"]
+noise = SubResource("FastNoiseLite_vgt55")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j8x52"]
+frequency = 0.3
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7bp7"]
+noise = SubResource("FastNoiseLite_j8x52")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fekjj"]
+seed = 5
+frequency = 0.7
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g5em1"]
+noise = SubResource("FastNoiseLite_fekjj")
+
+[node name="proc_gen" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_wqx7x")
+noise_height_text = SubResource("NoiseTexture2D_tg5a2")
+noise_tree_text = SubResource("NoiseTexture2D_b7bp7")
+noise_shroom_text = SubResource("NoiseTexture2D_g5em1")
+
+[node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_kex4s")
+format = 2
+layer_0/name = "water"
+layer_0/z_index = -1
+layer_1/name = "ground1"
+layer_1/z_index = -1
+layer_2/name = "ground2"
+layer_2/z_index = -1
+layer_3/name = "cliff"
+layer_3/y_sort_enabled = true
+layer_3/z_index = 1
+layer_4/name = "environment"
+layer_4/y_sort_enabled = true
+layer_4/z_index = 1
+script = ExtResource("3_gjmgn")
+
+[node name="Player" parent="." instance=ExtResource("4_hl6xi")]
+
+[node name="Camera2D" parent="Player" instance=ExtResource("5_l8o5p")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("6_icflf")
+
+[node name="UserInterface" parent="CanvasLayer" instance=ExtResource("5_yf4if")]
+
+[node name="InventoryGUI" parent="CanvasLayer" instance=ExtResource("7_io8mh")]
+
+[node name="hotbar" parent="CanvasLayer" instance=ExtResource("8_h184e")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -237.5
+offset_top = -120.0
+offset_right = 237.5
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="alien" parent="." instance=ExtResource("6_muxdc")]
+position = Vector2(-378, 436)
+
+[node name="cow" parent="." instance=ExtResource("7_vtnh0")]
+position = Vector2(506, -73)
+
+[connection signal="closed" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_closed"]
+[connection signal="opened" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_opened"]

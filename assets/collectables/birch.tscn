@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bow4cxtnnny6i"]
+
+[ext_resource type="PackedScene" uid="uid://den67i5xk5l7r" path="res://assets/collectables/collectable.tscn" id="1_xi5ft"]
+[ext_resource type="Texture2D" uid="uid://ck3kbpsr05olh" path="res://assets/UI/inventory/items/birch.png" id="2_7vsf2"]
+[ext_resource type="Resource" uid="uid://bb2hqc4hi7hnt" path="res://assets/UI/inventory/items/birch.tres" id="2_c5omd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rj3q"]
+resource_local_to_scene = true
+size = Vector2(14, 11)
+
+[node name="birch" instance=ExtResource("1_xi5ft")]
+itemRes = ExtResource("2_c5omd")
+
+[node name="CollisionShape2D" parent="." index="0"]
+z_index = 1
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_1rj3q")
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -4)
+texture = ExtResource("2_7vsf2")

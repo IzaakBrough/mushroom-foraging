@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://t8xr454rsj0d"]
+
+[ext_resource type="PackedScene" uid="uid://cmjjim3wt7mdb" path="res://assets/UI/button/icon_button.tscn" id="1_tj87t"]
+[ext_resource type="Texture2D" uid="uid://c6e7pbntnwlm" path="res://assets/UI/button/pause.png" id="2_yqwgr"]
+
+[node name="pause" instance=ExtResource("1_tj87t")]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="icon" parent="panel" index="0"]
+texture = ExtResource("2_yqwgr")
