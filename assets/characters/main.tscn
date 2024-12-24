@@ -166,7 +166,6 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_shwt3"]
 resource_name = "walk_down"
-length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -175,10 +174,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 32, 33, 34, 35]
+"values": [32, 33, 34, 35, 36, 37]
 }
 
 [sub_resource type="Animation" id="Animation_2fjsg"]
@@ -195,7 +194,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [24, 56, 57, 58, 59]
+"values": [56, 57, 58, 59, 60]
 }
 
 [sub_resource type="Animation" id="Animation_krbn2"]
@@ -209,10 +208,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"times": PackedFloat32Array(1.49012e-08, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [16, 48, 49, 50, 51]
+"values": [48, 49, 50, 51, 52]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -241,7 +240,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [8, 40, 41, 42, 43]
+"values": [40, 41, 42, 43, 44]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r8onw"]
@@ -347,7 +346,6 @@ inventory = ExtResource("2_r5byf")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
 texture = ExtResource("3_515te")
-flip_h = true
 hframes = 8
 vframes = 8
 script = ExtResource("4_qp0uj")
@@ -391,6 +389,7 @@ wait_time = 0.1
 [node name="PlayerUI" type="CanvasLayer" parent="."]
 
 [node name="InteractUI" type="NinePatchRect" parent="PlayerUI"]
+visible = false
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0

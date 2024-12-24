@@ -10,4 +10,10 @@ func collect(inventory: Inventory):
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		collect(body.inventory)
+		body.itemEntered(self)
+		#collect(body.inventory)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body is Player:
+		body.itemExited(self)

@@ -53,9 +53,14 @@ var ter_cliff_int = 3
 @export var spawn_tiles_arr = []
 
 func _ready():
+	noise_height_text.noise.seed = randi_range(-500, 500)
+	noise_tree_text.noise.seed = randi_range(-500, 500)
+	noise_shroom_text.noise.seed = randi_range(-500, 500)
 	noise = noise_height_text.noise
 	tree_noise = noise_tree_text.noise
 	shroom_noise = noise_shroom_text.noise
+	
+	
 	generate_world()
 
 func generate_world():

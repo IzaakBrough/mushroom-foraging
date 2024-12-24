@@ -184,7 +184,7 @@ text = "zoom"
 
 [node name="zoom" type="HSlider" parent="settings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-min_value = 2.6
+min_value = 0.5
 max_value = 6.0
 step = 0.01
 value = 3.0

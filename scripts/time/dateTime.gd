@@ -11,6 +11,7 @@ var time_gone: float = 0
 func increase_by_sec(ticks_pr_sec):
 	deltaTime += 1
 	deltaTime = deltaTime * ticks_pr_sec
+	time_gone += deltaTime
 	
 	seconds += deltaTime
 	minutes += seconds / 60
@@ -22,6 +23,7 @@ func increase_by_sec(ticks_pr_sec):
 	hours = hours % 24
 	
 	deltaTime = 0
+	#print_debug(time_gone)
 
 func diff_without_days(otherTime: DateTime):
 	var diffHours = hours - otherTime.hours

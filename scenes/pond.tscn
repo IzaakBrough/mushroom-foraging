@@ -1,12 +1,11 @@
 [gd_scene load_steps=27 format=3 uid="uid://dmsd4sio6yfb7"]
 
 [ext_resource type="Script" path="res://scenes/world.gd" id="1_ki16b"]
-[ext_resource type="Shader" path="res://scenes/distortion.gdshader" id="2_3g50m"]
+[ext_resource type="Shader" path="res://resources/distortion.gdshader" id="2_3g50m"]
 [ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="2_k2pwj"]
 [ext_resource type="Script" path="res://scripts/time/timeSystem.gd" id="2_qo0tb"]
 [ext_resource type="Script" path="res://scripts/time/dateTime.gd" id="3_t2uiq"]
 [ext_resource type="PackedScene" uid="uid://y0tjvlq2gnef" path="res://scenes/camera.tscn" id="4_b6v25"]
-[ext_resource type="PackedScene" uid="uid://xwsp4ce03oi4" path="res://assets/characters/alien.tscn" id="4_r0g8t"]
 [ext_resource type="PackedScene" uid="uid://d1dx244x1qx4o" path="res://assets/characters/main.tscn" id="5_mcm5v"]
 [ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="6_3tc67"]
 [ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_142kp"]
@@ -17,32 +16,14 @@
 [ext_resource type="PackedScene" uid="uid://cddjm2mpk707m" path="res://assets/UI/inventory/GUI/hotbar.tscn" id="9_sb5gh"]
 [ext_resource type="Script" path="res://scripts/time/DayNight.gd" id="14_04qn1"]
 [ext_resource type="PackedScene" uid="uid://3eksflwdl71o" path="res://assets/UI/timeGUI.tscn" id="15_pktfu"]
+[ext_resource type="Script" path="res://scripts/enemies.gd" id="18_ukvrp"]
 
 [sub_resource type="Resource" id="Resource_vv0sj"]
 script = ExtResource("3_t2uiq")
 seconds = 0
 minutes = 0
-hours = 0
+hours = 6
 days = 0
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ttmcb"]
-frequency = 0.002
-fractal_gain = 0.3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3trcu"]
-width = 1920
-height = 1080
-seamless = true
-seamless_blend_skirt = 1.0
-bump_strength = 0.0
-noise = SubResource("FastNoiseLite_ttmcb")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tk5jg"]
-shader = ExtResource("2_3g50m")
-shader_parameter/distortionTexture = SubResource("NoiseTexture2D_3trcu")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnaws"]
-size = Vector2(11, 12)
 
 [sub_resource type="Resource" id="Resource_tddxq"]
 script = ExtResource("3_t2uiq")
@@ -72,6 +53,25 @@ minutes = 0
 hours = 21
 days = 0
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ttmcb"]
+frequency = 0.002
+fractal_gain = 0.3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3trcu"]
+width = 1920
+height = 1080
+seamless = true
+seamless_blend_skirt = 1.0
+bump_strength = 0.0
+noise = SubResource("FastNoiseLite_ttmcb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tk5jg"]
+shader = ExtResource("2_3g50m")
+shader_parameter/distortionTexture = SubResource("NoiseTexture2D_3trcu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnaws"]
+size = Vector2(11, 12)
+
 [node name="world" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_ki16b")
@@ -79,10 +79,24 @@ script = ExtResource("1_ki16b")
 [node name="TimeSystem" type="Node" parent="."]
 script = ExtResource("2_qo0tb")
 date_time = SubResource("Resource_vv0sj")
-ticks_pr_sec = 8.0
+ticks_pr_sec = 32.0
 
 [node name="Timer" type="Timer" parent="TimeSystem"]
 wait_time = 0.001
+
+[node name="DayNight" type="DirectionalLight2D" parent="TimeSystem" node_paths=PackedStringArray("timeSystem")]
+blend_mode = 2
+shadow_enabled = true
+script = ExtResource("14_04qn1")
+dawnColour = Color(0.82843, 0.609023, 0, 1)
+dayColour = Color(1, 1, 1, 1)
+duskColour = Color(0.392404, 0.176369, 0.227204, 1)
+nightColour = Color(0.144424, 0.155473, 0.37693, 1)
+dawnStart = SubResource("Resource_tddxq")
+dayStart = SubResource("Resource_fw4nb")
+duskStart = SubResource("Resource_n64dp")
+nightStart = SubResource("Resource_ued8q")
+timeSystem = NodePath("..")
 
 [node name="TileMap" type="TileMap" parent="."]
 y_sort_enabled = true
@@ -116,9 +130,6 @@ position = Vector2(-0.999989, -1.49999)
 scale = Vector2(0.107667, 0.110519)
 texture = ExtResource("6_3tc67")
 script = ExtResource("7_e0vyt")
-
-[node name="alien" parent="." instance=ExtResource("4_r0g8t")]
-position = Vector2(-195, -185)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3
@@ -168,24 +179,15 @@ shape = SubResource("RectangleShape2D_lnaws")
 [node name="oak_house" type="Marker2D" parent="EntranceMarkers"]
 position = Vector2(276, 36)
 
-[node name="DayNight" type="DirectionalLight2D" parent="." node_paths=PackedStringArray("timeSystem")]
-blend_mode = 2
-shadow_enabled = true
-script = ExtResource("14_04qn1")
-dawnColour = Color(0.82843, 0.609023, 0, 1)
-dayColour = Color(1, 1, 1, 1)
-duskColour = Color(0.392404, 0.176369, 0.227204, 1)
-nightColour = Color(0.144424, 0.155473, 0.37693, 1)
-dawnStart = SubResource("Resource_tddxq")
-dayStart = SubResource("Resource_fw4nb")
-duskStart = SubResource("Resource_n64dp")
-nightStart = SubResource("Resource_ued8q")
-timeSystem = NodePath("../TimeSystem")
+[node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("18_ukvrp")
+player = NodePath("../Player")
 
+[connection signal="updated" from="TimeSystem" to="TimeSystem/DayNight" method="update"]
 [connection signal="updated" from="TimeSystem" to="CanvasLayer/TimeGUI" method="_on_time_system_updated"]
-[connection signal="updated" from="TimeSystem" to="DayNight" method="update"]
 [connection signal="timeout" from="TimeSystem/Timer" to="TimeSystem" method="_on_timer_timeout"]
-[connection signal="body_entered" from="TileMap/oak" to="TileMap/oak" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMap/birch" to="TileMap/birch" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMap/Collectable" to="TileMap/Collectable" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMap/@Area2D@21405" to="TileMap/@Area2D@21405" method="_on_body_entered"]
+[connection signal="dawnSig" from="TimeSystem/DayNight" to="TimeSystem/DayNight" method="_on_dawn_sig"]
+[connection signal="daySig" from="TimeSystem/DayNight" to="TimeSystem/DayNight" method="_on_day_sig"]
+[connection signal="duskSig" from="TimeSystem/DayNight" to="TimeSystem/DayNight" method="_on_dusk_sig"]
+[connection signal="nightSig" from="TimeSystem/DayNight" to="TimeSystem/DayNight" method="_on_night_sig"]
+[connection signal="nightSig" from="TimeSystem/DayNight" to="enemies" method="_night_sig"]

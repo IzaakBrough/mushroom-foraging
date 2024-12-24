@@ -17,11 +17,14 @@ var player_alive = true
 
 @export var inventory: Inventory
 @export var hotbar: HotBar
+var collectableItemEntered = null
 
 @onready var light_source = $light
 
 signal trippy
 @onready var distortion = $Camera2D/distortion
+@onready var interact_ui: NinePatchRect = $PlayerUI/InteractUI
+
 
 func _ready():
 	animation_tree.active = true
@@ -61,6 +64,9 @@ func _input(_event: InputEvent):
 	if Input.is_action_just_pressed("-"):
 		currentHealth -= 10
 		ui_health.damage(10)
+	if collectableItemEntered:
+		if Input.is_action_just_pressed("use"):
+			collectableItemEntered.collect(inventory)
 
 func update_animation_parameters():
 	if(velocity == Vector2.ZERO):
@@ -127,6 +133,14 @@ func useItem(item: InventoryItem):
 	if not item.can_be_used(self):return
 	if item.use(self) == true:
 		inventory.remove_used_item()
+
+func itemEntered(collectable):
+	interact_ui.visible = true
+	collectableItemEntered = collectable
+
+func itemExited(collectable):
+	interact_ui.visible = false
+	collectableItemEntered = null
 
 func moveSelect(item: InventoryItem):
 	if item:

@@ -5,7 +5,19 @@ res://assets/characters/player.tres
 res://theme/def_theme.tres
 res://assets/data/pond.tres
 res://assets/UI/settings.gdshader
-res://scenes/distortion.gdshader
 res://assets/UI/inventory/GUI/slot_gui.gd
+res://resources/noise wiggle.gdshader
+res://resources/distortion.gdshader
 res://assets/characters/player.gdshader
 res://scenes/pond.tscn
+res://assets/collectables/torch.tscn
+res://assets/characters/player.tscn
+res://assets/collectables/collectable.tscn
+res://assets/characters/main.tscn
+res://scenes/start_menu.tscn
+res://assets/UI/user_interface.tscn
+res://scripts/enemies.gd
+res://scripts/player.gd
+res://assets/collectables/collectable.gd
+res://scenes/scene_manager.gd
+res://assets/characters/cow.tscn

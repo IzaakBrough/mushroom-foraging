@@ -17,9 +17,9 @@ func _on_timer_timeout() -> void:
 
 func _on_player_trippy(trippy) -> void:
 	if trippy:
-		ticks_pr_sec = ticks_pr_sec * 2
+		ticks_pr_sec = ticks_pr_sec * 1.5
 	else:
-		ticks_pr_sec = ticks_pr_sec / 2
+		ticks_pr_sec = ticks_pr_sec / 1.5
 
 func wait(time):
 	var count = 0
