@@ -1,8 +1,10 @@
+Camera2D
+Sprite2D
+CPUParticles2D
 AnimatedSprite2D
 GridMap
 Node2D
 ColorRect
-Sprite2D
 AnimationTree
 AnimationPlayer
 Label
@@ -11,4 +13,3 @@ TileMap
 PointLight2D
 DirectionalLight2D
 NinePatchRect
-Control

@@ -8,7 +8,7 @@ extends TileMap
 var source_id = 0
 var collectable_id = 2
 
-@onready var player = $"../Player"
+var player: Player
 
 ## Time
 @export var timeSystem:TimeSystem
@@ -23,7 +23,7 @@ var crop_cust_data = "crop"
 var tree_cust_data = "tree"
 
 ## Items
-@onready var inventory: Inventory = player.inventory
+var inventory: Inventory
 #@onready var farmItem: FarmItem
 
 @onready var oakItem = preload("res://assets/collectables/oak.tscn")
@@ -57,11 +57,37 @@ var dirt_tiles = []
 
 @onready var fly_shroom_count = $/root/proc_gen/CanvasLayer/UserInterface/fly_count/count
 
+var tileMousePos
+
 var zoom = 2
 
 func _ready():
-	pass
+	Global.changedScene.connect(readyPlayer)
+	Global.readyTilemap(self)
+	#SceneManager.changeScene.connect("readyPlayer")
 	#farmItem.farm.connect()
+
+func readySceneChange():
+	var sm = Global.sceneChange
+	sm.changeScene.connect("readyPlayer")
+
+func readyPlayer(p):
+	player = p
+	inventory = player.inventory
+
+
+	#set_cell(5, tile, 1, Vector2i(17,21))
+func _process(delta: float):
+	var mp = local_to_map(get_global_mouse_position())
+	if tileMousePos != mp and tileMousePos:
+		updatePointer(tileMousePos, mp)
+		tileMousePos = mp
+		pass
+	tileMousePos = mp
+
+func updatePointer(tileMousePos, mp):
+	tile_map.set_cell(5, tileMousePos)
+	tile_map.set_cell(5, mp, 1, Vector2i(17,21))
 
 	# Player inputs and actions
 func _input(_event):

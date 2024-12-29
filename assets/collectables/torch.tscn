@@ -1,70 +1,48 @@
-[gd_scene load_steps=11 format=3 uid="uid://dagra5xddknux"]
+[gd_scene load_steps=8 format=3 uid="uid://dagra5xddknux"]
 
 [ext_resource type="PackedScene" uid="uid://den67i5xk5l7r" path="res://assets/collectables/collectable.tscn" id="1_4noy3"]
-[ext_resource type="Texture2D" uid="uid://bnkc4q0tkvxyt" path="res://assets/light/torch.png" id="2_pce2y"]
 [ext_resource type="Resource" uid="uid://baenjx412i4ww" path="res://assets/UI/inventory/items/torch.tres" id="2_vpdxq"]
+[ext_resource type="Texture2D" uid="uid://cmihmsmadvrp7" path="res://assets/light/single_torch.png" id="3_8eeva"]
 [ext_resource type="Texture2D" uid="uid://ccahi7h5nxp2o" path="res://assets/light/images.jpg" id="3_v2s1f"]
+[ext_resource type="Gradient" uid="uid://nhm7c252lkbb" path="res://assets/light/fire.tres" id="5_julv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pb6tq"]
 resource_local_to_scene = true
-size = Vector2(4, 13)
+size = Vector2(4, 10.5)
 
-[sub_resource type="Animation" id="Animation_ncpsw"]
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_q8tvn"]
-_data = {
-"RESET": SubResource("Animation_ncpsw")
-}
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yatkn"]
-animation = &"RESET"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bksll"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ftwhd"]
-states/RESET/node = SubResource("AnimationNodeAnimation_yatkn")
-states/RESET/position = Vector2(424, 99)
-states/Start/position = Vector2(271, 100)
-transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_bksll")]
+[sub_resource type="Curve" id="Curve_ijbo3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56682, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Collectable" instance=ExtResource("1_4noy3")]
 itemRes = ExtResource("2_vpdxq")
 
 [node name="CollisionShape2D" parent="." index="0"]
-position = Vector2(0, 0.5)
+visible = false
+position = Vector2(0, -3.75)
 shape = SubResource("RectangleShape2D_pb6tq")
 
 [node name="Sprite2D" parent="." index="1"]
-texture = ExtResource("2_pce2y")
-hframes = 4
+position = Vector2(0, -5)
+texture = ExtResource("3_8eeva")
 
 [node name="light" type="PointLight2D" parent="." index="2"]
-position = Vector2(0, -2)
+position = Vector2(0, -7)
 scale = Vector2(3, 3)
 color = Color(0.973435, 0.880448, 0.694254, 1)
 energy = 0.37
 texture = ExtResource("3_v2s1f")
 texture_scale = 0.5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
-libraries = {
-"": SubResource("AnimationLibrary_q8tvn")
-}
-
-[node name="AnimationTree" type="AnimationTree" parent="." index="4"]
-tree_root = SubResource("AnimationNodeStateMachine_ftwhd")
-anim_player = NodePath("../AnimationPlayer")
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="3"]
+z_index = 1
+position = Vector2(0, -7)
+amount = 50
+direction = Vector2(0, -1)
+spread = 19.0
+gravity = Vector2(-3, -50)
+initial_velocity_max = 20.2
+scale_amount_min = 0.5
+scale_amount_max = 3.5
+scale_amount_curve = SubResource("Curve_ijbo3")
+color_ramp = ExtResource("5_julv2")

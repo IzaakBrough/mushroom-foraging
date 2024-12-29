@@ -29,5 +29,8 @@ func wait(time):
 		print_debug(count)
 
 
-func _on_player_2_trippy() -> void:
-	pass # Replace with function body.
+func _on_player_2_trippy(trippy) -> void:
+	if trippy:
+		ticks_pr_sec = ticks_pr_sec * 1.5
+	else:
+		ticks_pr_sec = ticks_pr_sec / 1.5

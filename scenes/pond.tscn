@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dmsd4sio6yfb7"]
+[gd_scene load_steps=28 format=3 uid="uid://dmsd4sio6yfb7"]
 
 [ext_resource type="Script" path="res://scenes/world.gd" id="1_ki16b"]
 [ext_resource type="Shader" path="res://resources/distortion.gdshader" id="2_3g50m"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d1dx244x1qx4o" path="res://assets/characters/main.tscn" id="5_mcm5v"]
 [ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="6_3tc67"]
 [ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_142kp"]
+[ext_resource type="Script" path="res://scripts/farming.gd" id="6_noqug"]
 [ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="6_tv21x"]
 [ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_bug4l"]
 [ext_resource type="Script" path="res://scripts/UI/distortion.gd" id="7_e0vyt"]
@@ -98,7 +99,7 @@ duskStart = SubResource("Resource_n64dp")
 nightStart = SubResource("Resource_ued8q")
 timeSystem = NodePath("..")
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMap" parent="." node_paths=PackedStringArray("timeSystem")]
 y_sort_enabled = true
 tile_set = ExtResource("2_k2pwj")
 format = 2
@@ -115,12 +116,13 @@ layer_3/tile_data = PackedInt32Array(37, 983040, 2, 655342, 786432, 2, -1179664,
 layer_4/name = "buildings"
 layer_4/y_sort_enabled = true
 layer_4/z_index = 1
+layer_5/name = "select"
+script = ExtResource("6_noqug")
+timeSystem = NodePath("../TimeSystem")
 
-[node name="Player" parent="." node_paths=PackedStringArray("hotbar") instance=ExtResource("5_mcm5v")]
-hotbar = NodePath("../CanvasLayer/hotbar")
+[node name="Player" parent="." instance=ExtResource("5_mcm5v")]
 
 [node name="Camera2D" parent="Player" instance=ExtResource("4_b6v25")]
-position = Vector2(27, -34)
 
 [node name="distortion" type="Sprite2D" parent="Player/Camera2D"]
 visible = false
@@ -179,9 +181,8 @@ shape = SubResource("RectangleShape2D_lnaws")
 [node name="oak_house" type="Marker2D" parent="EntranceMarkers"]
 position = Vector2(276, 36)
 
-[node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+[node name="enemies" type="Node2D" parent="."]
 script = ExtResource("18_ukvrp")
-player = NodePath("../Player")
 
 [connection signal="updated" from="TimeSystem" to="TimeSystem/DayNight" method="update"]
 [connection signal="updated" from="TimeSystem" to="CanvasLayer/TimeGUI" method="_on_time_system_updated"]

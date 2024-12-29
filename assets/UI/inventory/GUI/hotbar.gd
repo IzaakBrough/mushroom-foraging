@@ -16,6 +16,8 @@ func _ready():
 	inventory.updated.connect(update)
 	selectaSlot = inventory.slots[currentSlot]
 	selectaItem = selectaSlot.item
+	Global.readyHotbar(self)
+
 
 func update():
 	for i in range(slots.size()):

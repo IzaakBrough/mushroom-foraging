@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var alien = preload("res://assets/characters/alien.tscn")
-@export var player: Player
+var player: Player
 
 @export var spawnChance: int = 20
 var spawn: int = 0
@@ -11,6 +11,7 @@ func _ready() -> void:
 	#var x = alien.instantiate()
 	#x.position = player.position
 	#get_parent().get_node("enemies").add_child(x)
+	player = Global.player
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -3,12 +3,12 @@
 [ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_wqx7x"]
 [ext_resource type="Script" path="res://scripts/time/timeSystem.gd" id="2_vi6hd"]
 [ext_resource type="Script" path="res://scripts/time/dateTime.gd" id="3_wr008"]
-[ext_resource type="PackedScene" uid="uid://nt74txyyhp2d" path="res://assets/characters/player.tscn" id="4_hl6xi"]
 [ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="4_jtkt7"]
 [ext_resource type="PackedScene" uid="uid://y0tjvlq2gnef" path="res://scenes/camera.tscn" id="5_l8o5p"]
 [ext_resource type="Script" path="res://scripts/farming.gd" id="5_sxqbh"]
 [ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="5_yf4if"]
 [ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_icflf"]
+[ext_resource type="PackedScene" uid="uid://d1dx244x1qx4o" path="res://assets/characters/main.tscn" id="7_ikpy0"]
 [ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_io8mh"]
 [ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="7_skqr4"]
 [ext_resource type="PackedScene" uid="uid://c3omfje5t42xd" path="res://assets/characters/cow.tscn" id="7_vtnh0"]
@@ -135,8 +135,7 @@ layer_5/name = "other"
 script = ExtResource("5_sxqbh")
 timeSystem = NodePath("../TimeSystem")
 
-[node name="Player" parent="." node_paths=PackedStringArray("hotbar") instance=ExtResource("4_hl6xi")]
-hotbar = NodePath("../CanvasLayer/hotbar")
+[node name="Player" parent="." instance=ExtResource("7_ikpy0")]
 
 [node name="Camera2D" parent="Player" instance=ExtResource("5_l8o5p")]
 
@@ -183,14 +182,13 @@ grow_horizontal = 0
 [node name="cow" parent="." instance=ExtResource("7_vtnh0")]
 position = Vector2(506, -73)
 
-[node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+[node name="enemies" type="Node2D" parent="."]
 script = ExtResource("18_wenpn")
-player = NodePath("../Player")
 
 [connection signal="updated" from="TimeSystem" to="TimeSystem/DayNight" method="update"]
 [connection signal="updated" from="TimeSystem" to="CanvasLayer/TimeGUI" method="_on_time_system_updated"]
 [connection signal="timeout" from="TimeSystem/Timer" to="TimeSystem" method="_on_timer_timeout"]
 [connection signal="nightSig" from="TimeSystem/DayNight" to="enemies" method="night_sig"]
-[connection signal="trippy" from="Player" to="TimeSystem" method="_on_player_trippy"]
+[connection signal="trippy" from="Player" to="Player/Camera2D/distortion" method="_on_player_trippy"]
 [connection signal="closed" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_closed"]
 [connection signal="opened" from="CanvasLayer/InventoryGUI" to="." method="_on_inventory_gui_opened"]

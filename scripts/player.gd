@@ -16,19 +16,25 @@ var maxHealth = 100
 var player_alive = true
 
 @export var inventory: Inventory
-@export var hotbar: HotBar
+var hotbar: HotBar
 var collectableItemEntered = null
 
-@onready var light_source = $light
+@onready var torch = $torch
 
 signal trippy
 @onready var distortion = $Camera2D/distortion
 @onready var interact_ui: NinePatchRect = $PlayerUI/InteractUI
 
+var tree
 
 func _ready():
 	animation_tree.active = true
 	inventory.useItem.connect(useItem)
+	Global.readyPlayer(self)
+	
+
+func getHotbar(hotbarObj):
+	hotbar = hotbarObj
 	hotbar.moveSelect.connect(moveSelect)
 	
 func _process(_delta):
@@ -145,7 +151,7 @@ func itemExited(collectable):
 func moveSelect(item: InventoryItem):
 	if item:
 		if item.name == "torch":
-			light_source.visible = true
+			torch.visible = true
 		else:
-			light_source.visible = false
+			torch.visible = false 
 	

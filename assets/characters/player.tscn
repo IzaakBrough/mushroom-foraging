@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://nt74txyyhp2d"]
+[gd_scene load_steps=39 format=3 uid="uid://nt74txyyhp2d"]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_88qcy"]
 [ext_resource type="Resource" uid="uid://b1fbwn4ctgs2d" path="res://assets/UI/inventory/playerInventory.tres" id="2_61owf"]
@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://ccfwpemme1o4b" path="res://theme/def_theme.tres" id="6_coknn"]
 [ext_resource type="PackedScene" uid="uid://cqbkfomacm7we" path="res://assets/UI/bar/health.tscn" id="7_2a6i8"]
 [ext_resource type="Texture2D" uid="uid://ccahi7h5nxp2o" path="res://assets/light/images.jpg" id="8_runb0"]
+[ext_resource type="PackedScene" uid="uid://dagra5xddknux" path="res://assets/collectables/torch.tscn" id="9_y5e04"]
 
 [sub_resource type="Animation" id="Animation_mqw7g"]
 length = 0.001
@@ -472,6 +473,9 @@ color = Color(0.973435, 0.880448, 0.694254, 1)
 energy = 0.37
 texture = ExtResource("8_runb0")
 texture_scale = 0.5
+
+[node name="Collectable" parent="." instance=ExtResource("9_y5e04")]
+position = Vector2(-3, -7)
 
 [connection signal="trippy" from="." to="Sprite2D" method="_on_player_trippy"]
 [connection signal="body_entered" from="player_hitbox" to="." method="_on_player_hitbox_body_entered"]
