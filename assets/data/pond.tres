@@ -1,10 +1,17 @@
-[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://f3wjehhnsake"]
+[gd_resource type="TileSet" load_steps=11 format=3 uid="uid://f3wjehhnsake"]
 
+[ext_resource type="Shader" path="res://resources/vertexWiggle.gdshader" id="1_h2qkl"]
 [ext_resource type="Texture2D" uid="uid://degftqr7nteu5" path="res://assets/tilemaps/mushroom_tilemap.png" id="1_qe7qf"]
 [ext_resource type="Texture2D" uid="uid://u8i3ltnyn0js" path="res://assets/tilemaps/buildings.png" id="2_oc7ve"]
 [ext_resource type="PackedScene" uid="uid://p7v32ntbiqpk" path="res://assets/collectables/oak.tscn" id="3_wksy1"]
 [ext_resource type="PackedScene" uid="uid://bow4cxtnnny6i" path="res://assets/collectables/birch.tscn" id="4_ag7ry"]
 [ext_resource type="PackedScene" uid="uid://dagra5xddknux" path="res://assets/collectables/torch.tscn" id="5_k5yxf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xndsi"]
+shader = ExtResource("1_h2qkl")
+shader_parameter/amplitude = 10.0
+shader_parameter/frequency = 2.0
+shader_parameter/sway_falloff = 0.5
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_upel2"]
 texture = ExtResource("1_qe7qf")
@@ -1444,6 +1451,7 @@ texture = ExtResource("1_qe7qf")
 18:20/0/custom_data_2 = 3
 18:20/0/custom_data_6 = "fly"
 19:20/0 = 0
+19:20/0/material = SubResource("ShaderMaterial_xndsi")
 19:20/0/custom_data_2 = 4
 19:20/0/custom_data_6 = "fly"
 0:21/0 = 0

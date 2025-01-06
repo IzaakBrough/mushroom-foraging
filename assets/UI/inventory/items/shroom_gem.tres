@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="TrippyItem" load_steps=3 format=3 uid="uid://dvaf1hu3igoc2"]
+[gd_resource type="Resource" script_class="EffectItem" load_steps=3 format=3 uid="uid://dvaf1hu3igoc2"]
 
 [ext_resource type="Script" path="res://assets/UI/inventory/items/effectItem.gd" id="1_q1bnd"]
 [ext_resource type="Texture2D" uid="uid://cwkk2evpn0nw1" path="res://assets/UI/inventory/items/shroomGem.png" id="2_elx15"]
 
 [resource]
 script = ExtResource("1_q1bnd")
-tripLen = 15
+effectLen = 16
+effects = []
 name = "shroom_gem"
 texture = ExtResource("2_elx15")
 maxStack = 64

@@ -5,6 +5,10 @@ class_name HotBar extends NinePatchRect
 @onready var slots: Array = $container.get_children()
 @onready var selecta: Sprite2D = $selecta
 
+var torch = preload("res://assets/collectables/torch.tscn")
+
+var tileMap
+
 signal moveSelect
 
 var currentSlot:int = 0
@@ -17,6 +21,7 @@ func _ready():
 	selectaSlot = inventory.slots[currentSlot]
 	selectaItem = selectaSlot.item
 	Global.readyHotbar(self)
+	tileMap = Global.tilemap
 
 
 func update():
@@ -37,20 +42,25 @@ func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed("use_item"):
 		print_debug("use item")
 		selectaItem = inventory.slots[currentSlot].item
-		#if selectaItem:
-			#if selectaItem.name == "hoe":
-				#if tileMap.farming_state:
-					#tileMap.till()
-				#update()
-				#pass
-			#if selectaItem.name == "blueBerrySeeds":
-				#if tileMap.farming_state:
-					#if tileMap.plant(selectaSlot.amount):
-						#selectaSlot.amount -= 1 # needs to remove when <0
-						#if selectaSlot.amount <= 0:
-							#inventory.removeSlot(selectaSlot)
-					#update()
-					#pass
+		if selectaItem:
+			if selectaItem.name == "hoe":
+				if tileMap.farming_state:
+					tileMap.till()
+				update()
+				pass
+			if selectaItem.name == "torch":
+				tileMap.placeItem(torch)
+				update()
+				pass
+
+			if selectaItem.name == "blueBerrySeeds":
+				if tileMap.farming_state:
+					if tileMap.plant(selectaSlot.amount):
+						selectaSlot.amount -= 1 # needs to remove when <0
+						if selectaSlot.amount <= 0:
+							inventory.removeSlot(selectaSlot)
+					update()
+					pass
 		print_debug(selectaItem)
 		inventory.useItem_index(currentSlot)
 	if event.is_action_pressed("move_selecta"):

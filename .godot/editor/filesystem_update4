@@ -1,25 +1,21 @@
-res://scenes/pond.tscn
+res://assets/characters/main.tscn
 res://assets/UI/inventory/items/birch.tres
 res://assets/UI/inventory/playerInventory.tres
 res://assets/data/pond.tres
 res://theme/def_theme.tres
-res://assets/UI/settings.gdshader
 res://assets/characters/player.tres
 res://assets/UI/inventory/GUI/slot_gui.gd
-res://resources/noise wiggle.gdshader
 res://resources/distortion.gdshader
-res://assets/characters/player.gdshader
-res://scripts/global.gd
-res://scenes/scene_change.gd
 res://scenes/proc_gen.tscn
-res://assets/collectables/collectable.tscn
-res://assets/collectables/torch.tscn
-res://assets/characters/main.tscn
-res://scenes/start_menu.tscn
+res://scenes/pond.tscn
 res://assets/UI/user_interface.tscn
-res://assets/characters/cow.tscn
-res://scripts/farming.gd
-res://assets/UI/inventory/GUI/hotbar.gd
-res://scripts/player.gd
-res://scenes/scene_manager.gd
-res://scenes/oak_house.tscn
+res://scenes/start_menu.tscn
+res://assets/UI/inventory/GUI/hotbar.tscn
+res://resources/noise wiggle.gdshader
+res://resources/vertexWiggle.gdshader
+res://assets/UI/inventory/items/shroom_fly.tres
+res://assets/UI/inventory/items/shroom_gem.tres
+res://assets/UI/inventory/items/shroom_pan.tres
+res://assets/characters/hand_item.gd
+res://assets/characters/items/torch.tscn
+res://scripts/global.gd

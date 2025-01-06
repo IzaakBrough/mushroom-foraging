@@ -110,6 +110,7 @@ script = ExtResource("1_h847y")
 layout_mode = 1
 
 [node name="farming" parent="." instance=ExtResource("7_420qe")]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

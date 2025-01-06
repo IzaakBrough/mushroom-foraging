@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d1dx244x1qx4o" path="res://assets/characters/main.tscn" id="5_mcm5v"]
 [ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="6_3tc67"]
 [ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_142kp"]
-[ext_resource type="Script" path="res://scripts/farming.gd" id="6_noqug"]
+[ext_resource type="Script" path="res://scripts/tileMap/farming.gd" id="6_noqug"]
 [ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="6_tv21x"]
 [ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_bug4l"]
 [ext_resource type="Script" path="res://scripts/UI/distortion.gd" id="7_e0vyt"]

@@ -1,23 +1,30 @@
-[gd_scene load_steps=33 format=3 uid="uid://7c1d5y0jubh2"]
+[gd_scene load_steps=40 format=3 uid="uid://7c1d5y0jubh2"]
 
 [ext_resource type="Script" path="res://scripts/proc_gen.gd" id="1_wqx7x"]
 [ext_resource type="Script" path="res://scripts/time/timeSystem.gd" id="2_vi6hd"]
 [ext_resource type="Script" path="res://scripts/time/dateTime.gd" id="3_wr008"]
 [ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="4_jtkt7"]
 [ext_resource type="PackedScene" uid="uid://y0tjvlq2gnef" path="res://scenes/camera.tscn" id="5_l8o5p"]
-[ext_resource type="Script" path="res://scripts/farming.gd" id="5_sxqbh"]
+[ext_resource type="Script" path="res://scripts/tileMap/farming.gd" id="5_sxqbh"]
 [ext_resource type="PackedScene" uid="uid://ftq3rv1nyov7" path="res://assets/UI/user_interface.tscn" id="5_yf4if"]
 [ext_resource type="Script" path="res://scenes/canvas_layer.gd" id="6_icflf"]
+[ext_resource type="Script" path="res://scripts/tileMap/environment.gd" id="7_f62u4"]
 [ext_resource type="PackedScene" uid="uid://d1dx244x1qx4o" path="res://assets/characters/main.tscn" id="7_ikpy0"]
 [ext_resource type="PackedScene" uid="uid://ijbplqwdqme" path="res://assets/UI/inventory/GUI/inventory_gui.tscn" id="7_io8mh"]
+[ext_resource type="Script" path="res://scripts/tileMap/water.gd" id="7_ohr0i"]
+[ext_resource type="Script" path="res://scripts/tileMap/ground_1.gd" id="7_q4tod"]
+[ext_resource type="Script" path="res://scripts/tileMap/ground_2.gd" id="7_qpo0k"]
 [ext_resource type="Texture2D" uid="uid://c8af2lifcbs0d" path="res://distortion.jpg" id="7_skqr4"]
 [ext_resource type="PackedScene" uid="uid://c3omfje5t42xd" path="res://assets/characters/cow.tscn" id="7_vtnh0"]
 [ext_resource type="Script" path="res://scripts/UI/distortion.gd" id="8_3bcj6"]
 [ext_resource type="Shader" path="res://resources/noise wiggle.gdshader" id="8_3xg2b"]
 [ext_resource type="PackedScene" uid="uid://cddjm2mpk707m" path="res://assets/UI/inventory/GUI/hotbar.tscn" id="8_h184e"]
+[ext_resource type="Script" path="res://scripts/tileMap/cliff.gd" id="9_vooou"]
+[ext_resource type="Script" path="res://scripts/tileMap/other.gd" id="12_ses40"]
 [ext_resource type="PackedScene" uid="uid://3eksflwdl71o" path="res://assets/UI/timeGUI.tscn" id="14_bilw5"]
 [ext_resource type="Script" path="res://scripts/time/DayNight.gd" id="18_otl2n"]
 [ext_resource type="Script" path="res://scripts/enemies.gd" id="18_wenpn"]
+[ext_resource type="PackedScene" uid="uid://dvuns753lxqmh" path="res://assets/characters/items/hand_item.tscn" id="25_assi3"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_vgt55"]
 frequency = 0.006
@@ -76,16 +83,20 @@ hours = 21
 days = 0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_u2yw5"]
+frequency = 0.0046
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7on3a"]
+width = 1000
+height = 1000
+normalize = false
 noise = SubResource("FastNoiseLite_u2yw5")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l4su0"]
 shader = ExtResource("8_3xg2b")
-shader_parameter/strength = 5.0
+shader_parameter/strength = 2.5
 shader_parameter/uv_scaling = 1.0
 shader_parameter/movement_direction = Vector2(1, 0)
-shader_parameter/movement_speed = 0.1
+shader_parameter/movement_speed = 0.3
 shader_parameter/NOISE_TEXTURE = SubResource("NoiseTexture2D_7on3a")
 
 [node name="proc_gen" type="Node2D"]
@@ -120,22 +131,47 @@ timeSystem = NodePath("..")
 y_sort_enabled = true
 tile_set = ExtResource("4_jtkt7")
 format = 2
-layer_0/name = "water"
-layer_0/z_index = -1
-layer_1/name = "ground1"
-layer_1/z_index = -1
-layer_2/name = "ground2"
-layer_2/z_index = -1
-layer_3/name = "cliff"
-layer_3/z_index = 1
-layer_4/name = "environment"
-layer_4/y_sort_enabled = true
-layer_4/z_index = 1
-layer_5/name = "other"
 script = ExtResource("5_sxqbh")
 timeSystem = NodePath("../TimeSystem")
 
+[node name="water" type="TileMapLayer" parent="TileMap"]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("7_ohr0i")
+
+[node name="ground1" type="TileMapLayer" parent="TileMap"]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("7_q4tod")
+
+[node name="ground2" type="TileMapLayer" parent="TileMap"]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("7_qpo0k")
+
+[node name="cliff" type="TileMapLayer" parent="TileMap"]
+z_index = 1
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("9_vooou")
+
+[node name="environment" type="TileMapLayer" parent="TileMap"]
+z_index = 1
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("7_f62u4")
+
+[node name="other" type="TileMapLayer" parent="TileMap"]
+use_parent_material = true
+tile_set = ExtResource("4_jtkt7")
+script = ExtResource("12_ses40")
+
 [node name="Player" parent="." instance=ExtResource("7_ikpy0")]
+unique_name_in_owner = true
 
 [node name="Camera2D" parent="Player" instance=ExtResource("5_l8o5p")]
 
@@ -147,6 +183,14 @@ position = Vector2(-0.999989, -1.49999)
 scale = Vector2(0.143, 0.147)
 texture = ExtResource("7_skqr4")
 script = ExtResource("8_3bcj6")
+
+[node name="handItem" parent="Player" instance=ExtResource("25_assi3")]
+
+[node name="cow" parent="." instance=ExtResource("7_vtnh0")]
+position = Vector2(506, -73)
+
+[node name="enemies" type="Node2D" parent="."]
+script = ExtResource("18_wenpn")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3
@@ -178,12 +222,6 @@ offset_top = 8.0
 offset_right = -256.0
 offset_bottom = 8.0
 grow_horizontal = 0
-
-[node name="cow" parent="." instance=ExtResource("7_vtnh0")]
-position = Vector2(506, -73)
-
-[node name="enemies" type="Node2D" parent="."]
-script = ExtResource("18_wenpn")
 
 [connection signal="updated" from="TimeSystem" to="TimeSystem/DayNight" method="update"]
 [connection signal="updated" from="TimeSystem" to="CanvasLayer/TimeGUI" method="_on_time_system_updated"]

@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="TrippyItem" load_steps=3 format=3 uid="uid://cf1vrm8j6esr"]
+[gd_resource type="Resource" script_class="EffectItem" load_steps=3 format=3 uid="uid://cf1vrm8j6esr"]
 
 [ext_resource type="Script" path="res://assets/UI/inventory/items/effectItem.gd" id="1_eogep"]
 [ext_resource type="Texture2D" uid="uid://dfdlhmtumxg4e" path="res://assets/UI/counter/MUSHROOM.png" id="2_jpi1t"]
 
 [resource]
 script = ExtResource("1_eogep")
-tripLen = 30
+effectLen = 64
+effects = []
 name = "shroom_fly"
 texture = ExtResource("2_jpi1t")
 maxStack = 64

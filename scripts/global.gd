@@ -45,7 +45,7 @@ func readyPlayer(playerObj: Player):
 	player = playerObj
 
 func readyHotbar(hotbarObj: HotBar):
-	hotbar = hotbarObj
+	hotbar = hotbarObj 
 	player.getHotbar(hotbar)
 
 func readyTilemap(tm: TileMap):

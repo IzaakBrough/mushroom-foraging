@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://d0gtlxjab0rvy"]
 
 [ext_resource type="TileSet" uid="uid://f3wjehhnsake" path="res://assets/data/pond.tres" id="1_clfb0"]
-[ext_resource type="Script" path="res://scripts/farming.gd" id="2_ihrtq"]
+[ext_resource type="Script" path="res://scripts/tileMap/farming.gd" id="2_ihrtq"]
 
 [node name="TileMap" type="TileMap"]
 y_sort_enabled = true

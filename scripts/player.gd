@@ -19,7 +19,9 @@ var player_alive = true
 var hotbar: HotBar
 var collectableItemEntered = null
 
-@onready var torch = $torch
+
+@onready var handItem = $handItem
+
 
 signal trippy
 @onready var distortion = $Camera2D/distortion
@@ -150,8 +152,10 @@ func itemExited(collectable):
 
 func moveSelect(item: InventoryItem):
 	if item:
-		if item.name == "torch":
-			torch.visible = true
-		else:
-			torch.visible = false 
+		handItem.addHandItem(item.name)
+	handItem.removeHandItem()
+
+
+	
+
 	
